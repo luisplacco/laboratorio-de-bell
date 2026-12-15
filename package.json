@@ -1,0 +1,12 @@
+{
+  "name": "laboratorio-de-bell",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "experimento": "node cli.mjs",
+    "build": "node web/build.mjs"
+  }
+}
