@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore o teste de Bell, o ruído quântico e a lacuna de detecção em simulações reproduzíveis do jogo CHSH.">
+  <meta name="description" content="Explore o teste de Bell, o ruído quântico e a lacuna de detecção no jogo CHSH.">
   <title>Laboratório de Bell</title>
   <style>:root {
-  color-scheme: dark;
-  --fundo: #111c19;
-  --painel: #182722;
-  --borda: #375249;
-  --texto: #f4eedb;
-  --suave: #bbcfc2;
-  --verde: #b5ecc0;
-  --ouro: #f2cc7d;
+  color-scheme: light;
+  --fundo: #f5f4ed;
+  --papel: #fffdf6;
+  --texto: #192523;
+  --suave: #4d5b56;
+  --linha: #abb5aa;
+  --grade: #d8e1d7;
+  --alice: #136b57;
+  --bob: #294c83;
+  --limite: #98512b;
   font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
   color: var(--texto);
   background: var(--fundo);
@@ -21,170 +23,217 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-main { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
-header { border-bottom: 1px solid var(--borda); margin: 28px 0 26px; padding-bottom: 22px; }
-.topo { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px; }
-h1, h2, h3, p, dl { margin: 0; }
-h1 {
-  font: 500 clamp(2.65rem, 7vw, 5.2rem)/1.03 Georgia, "Times New Roman", serif;
-  letter-spacing: -.045em;
-  margin: 20px 0 12px;
-}
-h2 { font-size: 1.22rem; letter-spacing: -.015em; }
-h3 { font-size: 1rem; }
-.abertura { color: var(--suave); max-width: 58ch; line-height: 1.65; }
-a { color: var(--verde); text-underline-offset: 4px; }
-.mono, output, table td, dd { font-family: Consolas, "Courier New", monospace; }
-.detalhe { letter-spacing: .075em; color: var(--suave); font-size: .73rem; }
-.layout { display: grid; grid-template-columns: minmax(260px, .95fr) minmax(0, 2fr); gap: 20px; }
-.painel { min-width: 0; padding: 21px; border: 1px solid var(--borda); border-radius: 13px; background: var(--painel); }
-form { display: grid; gap: 10px; margin-top: 18px; }
-label { font-size: .86rem; }
-fieldset { min-width: 0; padding: 0; margin: 10px 0 0; border: 0; }
-select, input[type=number], button {
-  border-radius: 6px; border: 1px solid var(--borda); padding: 9px 10px;
-  background: #192e27; color: var(--texto); font: inherit; min-width: 0;
-}
-select, input { width: 100%; }
-input[type=range] { accent-color: var(--verde); margin: 10px 0 5px; }
-input[type=number] { font-size: .91rem; margin-top: 4px; }
-:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+main { width: min(1140px, calc(100% - 56px)); margin-inline: auto; }
+h1, h2, p, dl, fieldset { margin: 0; }
+header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; margin: 34px 0 20px; }
+header p { color: var(--suave); max-width: 70ch; }
+h1 { font: 500 clamp(2.45rem, 5vw, 3.9rem)/1.05 Georgia, serif; letter-spacing: -.05em; margin-bottom: 8px; }
+h2 { font-size: 1.04rem; }
+a { color: var(--bob); text-underline-offset: 4px; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input[type=number] { background: var(--papel); border: 1px solid var(--linha); border-radius: 3px; padding: 6px 10px; }
+select { padding-right: 24px; }
 button { cursor: pointer; }
-button:hover { border-color: var(--verde); }
-.primario { background: var(--verde); color: #13271b; font-weight: 700; margin-top: 3px; }
-.primario:hover { background: #d2f9d5; }
-.controle-ruido { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-output { color: var(--verde); }
-.legenda, small { font-size: .82rem; color: var(--suave); }
-.parametros, .angulos { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-details { margin: 13px 0 3px; color: var(--suave); }
-summary { cursor: pointer; font-size: .86rem; }
+button:hover { border-color: var(--texto); background-color: #e8ece3; }
+:focus-visible { outline: 2px solid var(--bob); outline-offset: 3px; }
+label { display: grid; gap: 3px; font-size: .82rem; color: var(--suave); }
+output, dd, input[type=number], table td, #amostra, #par { font-family: Consolas, "Courier New", monospace; }
+.instrumentos { display: flex; align-items: end; gap: 12px 26px; flex-wrap: wrap; border-top: 1px solid var(--linha); padding: 12px 0; }
+.controle-ruido { min-width: 170px; max-width: 340px; flex: 1; }
+.controle-ruido span { display: flex; justify-content: space-between; gap: 8px; }
+input[type=range] { margin: 6px 0 7px; width: 100%; accent-color: var(--alice); }
+.atalhos { display: flex; gap: 5px; flex-wrap: wrap; }
+.atalhos button { font-size: .82rem; }
+.bancada { border: 1px solid var(--linha); background: var(--papel); }
+.aparato {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, .72fr) minmax(0, 1fr);
+  gap: clamp(6px, 2.3vw, 32px); align-items: center; position: relative; padding: 21px clamp(8px, 4vw, 50px);
+  background-image: radial-gradient(var(--grade) 1px, transparent 1px);
+  background-size: 13px 13px; background-position: center;
+}
+.aparato::before { content: ""; position: absolute; inset-inline: 19%; top: 52%; border-top: 2px solid var(--linha); }
+.estacao { min-width: 0; position: relative; padding: 6px 10px 10px; border: 1px solid currentColor; background: var(--papel); color: var(--alice); }
+.bob { color: var(--bob); }
+legend { font-weight: 700; padding: 0 6px; background: var(--papel); }
+legend span { color: var(--suave); font-weight: 400; }
+.seletor, .angulos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.seletor button { padding: 5px 1px; white-space: nowrap; font: .9rem Consolas, monospace; }
+.seletor button[aria-pressed=true] { background: var(--alice); border-color: var(--alice); color: white; }
+.bob .seletor button[aria-pressed=true] { background: var(--bob); border-color: var(--bob); }
 .angulos { margin-top: 7px; }
-.experimentos { margin: 16px 0 8px; }
-.atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.atalhos button { font-size: .8rem; padding: 6px 7px; }
-#pendente:empty { display: none; }
-.placar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 15px 0 11px; gap: 10px; }
-.placar div { border-top: 1px solid var(--borda); padding-top: 10px; }
-dt { color: var(--suave); font-size: .82rem; }
-dd { margin: 3px 0 0; color: var(--verde); font-size: clamp(1.04rem, 2.7vw, 1.78rem); font-weight: 700; overflow-wrap: anywhere; }
-small { display: block; }
-.resumo { margin-bottom: 20px; }
-canvas { display: block; width: 100%; height: 200px; margin-top: 9px; }
+.angulos input { width: 100%; min-width: 0; padding: 4px; }
+.angulos label.ativo input { border-color: currentColor; }
+.fonte { position: relative; text-align: center; background: var(--papel); border: 1px solid var(--linha); padding: 6px 3px; }
+.fonte::before, .fonte::after { content: ""; position: absolute; top: calc(50% - 5px); border: 5px solid transparent; }
+.fonte::before { left: -18px; border-right-color: var(--alice); }
+.fonte::after { right: -18px; border-left-color: var(--bob); }
+.fonte span { display: block; font: 1.85rem Georgia, serif; }
+small, #amostra { color: var(--suave); font-size: .76rem; }
+.distribuicao { display: grid; grid-template-columns: minmax(210px, .75fr) minmax(0, 1.25fr); align-items: center; gap: 7px 25px; border-top: 1px solid var(--linha); padding: 13px 20px; }
+#regra-par { font-size: .84rem; color: var(--suave); }
+#probabilidades { display: flex; list-style: none; gap: 8px; margin: 0; padding: 0; }
+#probabilidades li { flex: 1; min-width: 0; display: grid; gap: 3px; font: .81rem Consolas, monospace; }
+#probabilidades li span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 5px; }
+meter { width: 100%; height: 11px; accent-color: var(--bob); }
+meter::-webkit-meter-optimum-value { background: var(--bob); }
+li.ganha meter::-webkit-meter-optimum-value { background: var(--alice); }
+.coleta { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 6px 20px; padding: 12px 0 15px; }
+.coleta > div { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: end; }
+.coleta input { width: 8.4em; }
+#pendente { font-size: .8rem; color: var(--limite); }
+.primario { background: var(--texto); border-color: var(--texto); color: white; }
+.primario:hover { background: var(--alice); }
+.leituras { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; }
+.secao { border-top: 2px solid var(--texto); padding-top: 11px; min-width: 0; }
+.secao p { color: var(--suave); font-size: .84rem; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.placar { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 9px 0; }
+.comparacao { grid-template-columns: 1fr 1fr; }
+dt { font-size: .8rem; color: var(--suave); }
+dd { font-size: clamp(1.05rem, 2.6vw, 1.65rem); line-height: 1.2; font-weight: 700; margin: 3px 0; overflow-wrap: anywhere; }
+.tabela { margin-top: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .81rem; }
+caption { text-align: left; color: var(--suave); margin-bottom: 4px; }
+th, td { padding: 5px 8px; border-top: 1px solid var(--grade); text-align: right; }
+th:first-child { text-align: left; }
+tbody tr.selecionada { background: #e8ece2; }
+canvas { display: block; width: 100%; height: 185px; margin-top: 8px; }
 .eixo { text-align: center; }
-.chave { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 18px; margin-top: 7px; }
-.chave span::before { content: ""; display: inline-block; width: 14px; margin-right: 6px; border-bottom: 2px solid var(--verde); vertical-align: middle; }
-.chave span + span::before { border-color: var(--ouro); border-bottom-style: dashed; }
-aside { border: 1px solid var(--borda); padding: 16px; border-radius: 8px; }
-aside strong { color: var(--ouro); }
-aside p { margin-top: 6px; }
-.matriz { margin-top: 20px; }
-.tabela { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .87rem; white-space: nowrap; }
-td, th { text-align: left; padding: 8px 6px; border-top: 1px solid var(--borda); }
-th { color: var(--suave); font-weight: 600; }
-footer { margin: 21px 0 38px; color: var(--suave); font-size: .83rem; }
-@media (max-width: 730px) {
-  .layout { grid-template-columns: 1fr; gap: 14px; }
-  main { width: min(100% - 26px, 620px); }
-  .painel { padding: 15px; }
-  .matriz { margin-top: 14px; }
+.chave { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.chave span::before { content: ""; display: inline-block; width: 13px; margin-right: 5px; vertical-align: middle; border-bottom: 2px solid var(--alice); }
+.chave span + span::before { border-color: var(--limite); border-bottom-style: dashed; }
+footer { margin: 23px 0 26px; padding-top: 10px; border-top: 1px solid var(--linha); font-size: .8rem; color: var(--suave); }
+@media (max-width: 740px) {
+  main { width: calc(100% - 30px); }
+  header { margin-top: 23px; }
+  .leituras, .distribuicao { grid-template-columns: 1fr; gap: 12px; }
+  .distribuicao { padding-inline: 12px; }
+}
+@media (max-width: 410px) {
+  .aparato { grid-template-columns: 1fr 65px 1fr; padding-inline: 4px; }
+  .estacao { padding-inline: 4px; }
+  legend span { display: none; }
+  .fonte::before, .fonte::after { display: none; }
+  .fonte small { font-size: .65rem; }
 }
 </style>
 </head>
 <body>
   <main>
     <header>
-      <div class="topo">
-        <p class="mono detalhe">MECÂNICA QUÂNTICA / CHSH</p>
-        <a href="https://github.com/luisplacco/laboratorio-de-bell">Código e método ↗</a>
+      <div>
+        <h1>Laboratório de Bell</h1>
+        <p>Um teste de Bell pelo jogo CHSH. Alice e Bob recebem perguntas separadas e vencem quando a paridade das respostas bate com o produto das perguntas.</p>
       </div>
-      <h1>Laboratório de Bell</h1>
-      <p class="abertura">Duas perguntas sorteadas, duas respostas sem comunicação. Compare a melhor estratégia clássica com um par de qubits emaranhados.</p>
+      <a href="https://github.com/luisplacco/laboratorio-de-bell/blob/main/docs/metodo.md">Método e referências ↗</a>
     </header>
-    <div class="layout">
-      <section class="painel controles" aria-labelledby="config">
-        <h2 id="config">Configurar a rodada</h2>
-        <form id="formulario">
-          <label for="modo">Modelo</label>
+
+    <form id="formulario">
+      <div class="instrumentos">
+        <label>Fonte
           <select id="modo">
-            <option value="quantico">Par emaranhado</option>
+            <option value="quantico">Par de qubits emaranhados</option>
             <option value="local">Estratégia clássica local</option>
-            <option value="deteccao">Lacuna de detecção</option>
+            <option value="deteccao">Estratégia local com perdas</option>
           </select>
-          <fieldset id="quantico">
-            <div class="controle-ruido">
-              <label for="visibilidade">Visibilidade do estado</label>
-              <output id="v-valor" for="visibilidade">100%</output>
-            </div>
-            <input id="visibilidade" type="range" min="0" max="1" value="1" step=".001">
-            <p class="legenda">0% é ruído branco. 100% é o estado de Bell ideal.</p>
-            <details>
-              <summary>Editar ângulos de Bloch</summary>
-              <div class="angulos">
-                <label>Alice 0 <input type="number" value="0" step="any" required name="angulo"></label>
-                <label>Alice 1 <input type="number" value="90" step="any" required name="angulo"></label>
-                <label>Bob 0 <input type="number" value="45" step="any" required name="angulo"></label>
-                <label>Bob 1 <input type="number" value="-45" step="any" required name="angulo"></label>
-              </div>
-            </details>
-          </fieldset>
-          <div class="parametros">
-            <label>Rodadas <input id="n" type="number" value="400" min="1" max="20000" required></label>
-            <label>Semente <input id="semente" type="number" value="20261215" min="0" max="4294967295" required></label>
-          </div>
-          <button type="submit" class="primario">Simular rodadas</button>
-          <p class="legenda" id="pendente" role="status"></p>
-        </form>
-        <p class="mono detalhe experimentos">EXPERIMENTOS GUIADOS</p>
-        <div class="atalhos">
+        </label>
+        <label for="visibilidade" id="controle-ruido" class="controle-ruido">
+          <span>Visibilidade <output id="v-valor" for="visibilidade">100%</output></span>
+          <input id="visibilidade" type="range" min="0" max="1" value="1" step=".001">
+        </label>
+        <div class="atalhos" aria-label="Experimentos guiados">
           <button type="button" data-cenario="ideal">Estado ideal</button>
-          <button type="button" data-cenario="ruido">Ruído perto do limite</button>
+          <button type="button" data-cenario="ruido">Perto do limite</button>
           <button type="button" data-cenario="perdas">Descartar perdas</button>
         </div>
-      </section>
-      <section class="painel resultados" aria-labelledby="resultado">
-        <div class="topo">
-          <h2 id="resultado">Resultado</h2>
-          <span class="mono detalhe" id="amostra"></span>
+      </div>
+
+      <section class="bancada" aria-label="Bancada de medição">
+        <div class="aparato">
+          <fieldset class="estacao alice">
+            <legend>Alice <span>mede a</span></legend>
+            <div class="seletor" role="group" aria-label="Pergunta de Alice">
+              <button type="button" data-x="0" aria-pressed="true">x = 0</button>
+              <button type="button" data-x="1" aria-pressed="false">x = 1</button>
+            </div>
+            <div class="angulos">
+              <label>A₀, graus <input type="number" value="0" step="any" required name="angulo"></label>
+              <label>A₁, graus <input type="number" value="90" step="any" required name="angulo"></label>
+            </div>
+          </fieldset>
+          <div class="fonte">
+            <span id="fonte-simbolo">Φ⁺</span>
+            <small id="fonte-texto">par emaranhado</small>
+          </div>
+          <fieldset class="estacao bob">
+            <legend>Bob <span>mede b</span></legend>
+            <div class="seletor" role="group" aria-label="Pergunta de Bob">
+              <button type="button" data-y="0" aria-pressed="true">y = 0</button>
+              <button type="button" data-y="1" aria-pressed="false">y = 1</button>
+            </div>
+            <div class="angulos">
+              <label>B₀, graus <input type="number" value="45" step="any" required name="angulo"></label>
+              <label>B₁, graus <input type="number" value="-45" step="any" required name="angulo"></label>
+            </div>
+          </fieldset>
         </div>
+
+        <div class="distribuicao" aria-labelledby="previsao-par">
+          <div>
+            <h2 id="previsao-par">Previsão para a pergunta <span id="par">00</span></h2>
+            <p id="regra-par"></p>
+          </div>
+          <ul id="probabilidades"></ul>
+        </div>
+      </section>
+
+      <div class="coleta">
+        <div><label>Rodadas <input id="n" type="number" value="400" min="1" max="20000" required></label>
+          <label>Semente <input id="semente" type="number" value="20261215" min="0" max="4294967295" required></label>
+          <button type="submit" class="primario">Simular amostra</button>
+        </div>
+        <p id="pendente" role="status"></p>
+      </div>
+    </form>
+
+    <div class="leituras">
+      <section class="secao" aria-labelledby="resultado">
+        <div class="topo"><h2 id="resultado">Amostra simulada</h2><span id="amostra"></span></div>
         <dl class="placar" aria-live="polite" aria-atomic="true">
-          <div><dt>Vitórias simuladas</dt><dd id="taxa"></dd><small id="contagem"></small></div>
-          <div><dt>Vitórias previstas</dt><dd id="previsao"></dd><small>Limite clássico 75%</small></div>
+          <div><dt>Vitórias</dt><dd id="taxa"></dd><small id="contagem"></small></div>
+          <div><dt>Previsão da amostra</dt><dd id="previsao"></dd><small id="modelo-amostra"></small></div>
           <div><dt>Valor p clássico</dt><dd id="p"></dd><small id="decisao"></small></div>
         </dl>
-        <p id="resumo" class="legenda resumo"></p>
-        <div id="bloco-grafico">
-          <h3>Como o ruído muda a previsão</h3>
-          <canvas id="grafico" role="img"></canvas>
-          <p class="legenda eixo">Visibilidade do estado · %</p>
-          <p class="legenda chave"><span>Previsão quântica</span><span>Limite clássico</span></p>
+        <p id="resumo"></p>
+        <div class="tabela">
+          <table>
+            <caption>Contagem por pergunta sorteada</caption>
+            <thead><tr><th scope="col">XY</th><th scope="col">Rodadas</th><th scope="col">Detectadas</th><th scope="col">Vitórias</th></tr></thead>
+            <tbody id="grupos"></tbody>
+          </table>
         </div>
-        <aside id="perdas" hidden>
-          <h3>O efeito de descartar perdas</h3>
-          <p>Vitórias entre as detectadas <strong id="pos"></strong></p>
-          <p>Vitórias entre todas as rodadas <strong id="todas"></strong></p>
-          <p class="legenda">Alice só detecta quando seu bit sorteado coincide com um bit oculto compartilhado com Bob. O teste conta cada ausência como derrota.</p>
-        </aside>
-        <aside id="classico" hidden>
-          <h3>O limite clássico</h3>
-          <p>Alice e Bob devolvem o mesmo bit compartilhado. Isso ganha três combinações de perguntas e perde quando os dois recebem 1.</p>
-        </aside>
+      </section>
+
+      <section class="secao" id="curva" aria-labelledby="titulo-curva">
+        <h2 id="titulo-curva">Vitórias previstas por visibilidade</h2>
+        <canvas id="grafico" role="img"></canvas>
+        <p class="eixo">Visibilidade do estado (%)</p>
+        <p class="chave"><span>Previsão quântica</span><span>Limite clássico</span></p>
+      </section>
+      <section class="secao" id="perdas" hidden aria-labelledby="titulo-perdas">
+        <h2 id="titulo-perdas">O efeito de descartar perdas</h2>
+        <dl class="placar comparacao">
+          <div><dt>Entre as detectadas</dt><dd id="pos"></dd></div>
+          <div><dt>Entre todas</dt><dd id="todas"></dd></div>
+        </dl>
+        <p>Alice detecta quando x coincide com o bit compartilhado g. Nas rodadas retidas, Bob acerta a paridade usando g e y. O teste conta cada ausência como derrota.</p>
+      </section>
+      <section class="secao" id="classico" hidden aria-labelledby="titulo-classico">
+        <h2 id="titulo-classico">Por que o limite é 75%</h2>
+        <p>Alice e Bob devolvem o mesmo bit compartilhado. Isso ganha três combinações de perguntas e perde quando os dois recebem 1. Das 16 estratégias determinísticas, oito atingem esse limite.</p>
       </section>
     </div>
-    <section class="painel matriz" aria-labelledby="pares">
-      <div class="topo"><h2 id="pares">As quatro perguntas possíveis</h2><span class="mono detalhe">VENCE SE A ⊕ B = XY</span></div>
-      <div class="tabela">
-        <table>
-          <thead><tr><th scope="col">XY</th><th scope="col">Respostas para vencer</th><th scope="col">Rodadas</th><th scope="col">Detectadas</th><th scope="col">Vitórias</th></tr></thead>
-          <tbody id="grupos"></tbody>
-        </table>
-      </div>
-    </section>
-    <footer>
-      Simulação com semente reproduzível. O valor p usa todas as tentativas e pressupõe tamanho de amostra fixado de antemão.
-      <a href="https://github.com/luisplacco/laboratorio-de-bell/blob/main/docs/metodo.md">Entenda a matemática ↗</a>
-    </footer>
+    <footer>O valor p pressupõe tamanho de amostra fixado de antemão. A previsão por pergunta mostra a distribuição teórica. A amostra sorteia as quatro perguntas com a mesma chance.</footer>
   </main>
   <script>"use strict";
 const ANGULOS = Object.freeze([0, 90, 45, -45]);
@@ -385,6 +434,17 @@ const formulario = porId("formulario");
 const matriz = porId("grupos");
 const grafico = porId("grafico");
 const entradasAngulo = [...formulario.querySelectorAll("[name=angulo]")];
+const botoesPergunta = [...formulario.querySelectorAll("[data-x], [data-y]")];
+const modelos = {
+  quantico: { simbolo: "Φ⁺", descricao: "par com ruído", nome: "Par de qubits" },
+  local: { simbolo: "z", descricao: "bit compartilhado", nome: "Estratégia clássica" },
+  deteccao: { simbolo: "g, z", descricao: "bits compartilhados", nome: "Estratégia com perdas" }
+};
+
+let x = 0;
+let y = 0;
+let ultimaAmostra;
+let previsaoAtual;
 
 function opcoesDaTela() {
   const modo = porId("modo").value;
@@ -395,44 +455,52 @@ function opcoesDaTela() {
   };
 }
 
-function atualizarSelecao() {
-  porId("quantico").hidden = porId("modo").value !== "quantico";
-  porId("quantico").disabled = porId("quantico").hidden;
-  escrever("v-valor", percentual(porId("visibilidade").valueAsNumber));
-}
-
 function rotuloP(log10P) {
   if (log10P >= -3) {
-    return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 4 })
-      .format(10 ** log10P);
+    return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 4 }).format(10 ** log10P);
   }
   const expoente = Math.floor(log10P);
   const mantissa = (10 ** (log10P - expoente)).toFixed(2);
-  return mantissa === "10.00"
-    ? "1,00e" + (expoente + 1)
+  return mantissa === "10.00" ? "1,00e" + (expoente + 1)
     : mantissa.replace(".", ",") + "e" + expoente;
 }
 
+function destacarPergunta() {
+  for (const botao of botoesPergunta) {
+    const { x: perguntaAlice, y: perguntaBob } = botao.dataset;
+    const ativo = perguntaAlice !== undefined ? Number(perguntaAlice) === x : Number(perguntaBob) === y;
+    botao.setAttribute("aria-pressed", String(ativo));
+  }
+  for (const [i, campo] of entradasAngulo.entries()) {
+    campo.parentElement.classList.toggle("ativo", i === x || i === 2 + y);
+  }
+  for (const linha of matriz.rows) {
+    linha.classList.toggle("selecionada", linha.dataset.par === String(x) + String(y));
+  }
+}
+
 function mostrarGrupos(grupos) {
-  matriz.replaceChildren(...grupos.map(({ x, y, n, detectadas, vitorias }) => {
+  matriz.replaceChildren(...grupos.map(grupo => {
+    const { x, y, n, detectadas, vitorias } = grupo;
     const tr = document.createElement("tr");
+    tr.dataset.par = String(x) + String(y);
     const th = document.createElement("th");
     th.scope = "row";
-    th.textContent = String(x) + String(y);
+    th.textContent = tr.dataset.par;
     tr.append(th);
-    for (const valor of [x & y ? "01 ou 10" : "00 ou 11", n, detectadas, vitorias]) {
+    for (const valor of [n, detectadas, vitorias]) {
       const td = document.createElement("td");
-      td.textContent = typeof valor === "number" ? inteiro.format(valor) : valor;
+      td.textContent = inteiro.format(valor);
       tr.append(td);
     }
     return tr;
   }));
+  destacarPergunta();
 }
 
-let ultima;
 function desenhar() {
-  if (ultima?.modo !== "quantico" || grafico.clientWidth < 90) return;
-  const pontos = prever(1, ultima.angulos);
+  if (!previsaoAtual || grafico.clientWidth < 90) return;
+  const { taxaIdeal, taxa, visibilidade } = previsaoAtual;
   const escala = Math.min(3, window.devicePixelRatio || 1);
   const largura = grafico.clientWidth;
   const altura = grafico.clientHeight;
@@ -441,8 +509,8 @@ function desenhar() {
   const ctx = grafico.getContext("2d");
   if (!ctx) return;
   ctx.scale(escala, escala);
-  const x = valor => 45 + valor * (largura - 65);
-  const y = valor => 14 + (1 - valor) * (altura - 43);
+  const px = valor => 42 + valor * (largura - 59);
+  const py = valor => 12 + (1 - valor) * (altura - 36);
 
   ctx.font = "12px Consolas, monospace";
   ctx.textBaseline = "middle";
@@ -450,69 +518,143 @@ function desenhar() {
     ctx.beginPath();
     ctx.lineWidth = 1;
     ctx.setLineDash(nivel === LIMITE_LOCAL ? [5, 5] : []);
-    ctx.strokeStyle = nivel === LIMITE_LOCAL ? "#f2cc7d" : "#375249";
-    ctx.moveTo(x(0), y(nivel));
-    ctx.lineTo(x(1), y(nivel));
+    ctx.strokeStyle = nivel === LIMITE_LOCAL ? "#98512b" : "#cbd2c8";
+    ctx.moveTo(px(0), py(nivel));
+    ctx.lineTo(px(1), py(nivel));
     ctx.stroke();
-    ctx.fillStyle = "#bbcfc2";
-    ctx.fillText(percentual(nivel), 0, y(nivel));
+    ctx.fillStyle = "#4d5b56";
+    ctx.fillText(percentual(nivel), 0, py(nivel));
   }
   ctx.setLineDash([]);
   ctx.textAlign = "center";
   for (const nivel of [0, 0.25, 0.5, 0.75, 1]) {
-    ctx.fillText(formato.format(nivel * 100), x(nivel), altura - 12);
+    ctx.fillText(formato.format(100 * nivel), px(nivel), altura - 10);
   }
   ctx.beginPath();
-  ctx.strokeStyle = "#b5ecc0";
-  ctx.lineWidth = 3;
-  ctx.moveTo(x(0), y(0.5));
-  ctx.lineTo(x(1), y(pontos.taxa));
+  ctx.strokeStyle = "#136b57";
+  ctx.lineWidth = 2.5;
+  ctx.moveTo(px(0), py(0.5));
+  ctx.lineTo(px(1), py(taxaIdeal));
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.fillStyle = "#f4eedb";
-  ctx.arc(x(ultima.visibilidade), y(ultima.esperado), 5, 0, Math.PI * 2);
+  ctx.fillStyle = "#192523";
+  ctx.arc(px(visibilidade), py(taxa), 4.5, 0, Math.PI * 2);
   ctx.fill();
 
-  grafico.setAttribute("aria-label", "Taxa de vitória esperada entre 50% com ruído total e "
-    + percentual(pontos.taxa) + " no estado ideal. Limite clássico de 75%. Ponto selecionado "
-    + percentual(ultima.visibilidade) + " de visibilidade e " + percentual(ultima.esperado) + " de vitórias.");
+  grafico.setAttribute("aria-label", "Previsão de 50% com ruído total e "
+    + percentual(taxaIdeal) + " para o estado ideal. Limite clássico de 75%. Ponto selecionado "
+    + percentual(visibilidade) + " de visibilidade e " + percentual(taxa) + " de vitórias.");
+}
+
+function mostrarDistribuicao(modo, visibilidade, angulos) {
+  const alvos = x & y;
+  const distrib = porId("probabilidades");
+  escrever("par", String(x) + String(y));
+  escrever("regra-par", alvos === 0 ? "Respostas iguais vencem." : "Respostas diferentes vencem.");
+  if (modo === "quantico" && !angulos.every(Number.isFinite)) {
+    mostrarAngulosInvalidos(distrib);
+    return;
+  }
+  const rotulos = ["00", "01", "10", "11"];
+  let chances;
+  if (modo === "quantico") {
+    chances = distribuicao(x, y, visibilidade, angulos);
+  } else if (modo === "local") {
+    chances = [0.5, 0, 0, 0.5];
+  } else {
+    rotulos.push("Sem detecção");
+    chances = alvos === 0 ? [0.25, 0, 0, 0.25, 0.5] : [0, 0.25, 0.25, 0, 0.5];
+  }
+  distrib.replaceChildren(...rotulos.map((rotulo, i) => {
+    const li = document.createElement("li");
+    const legenda = document.createElement("span");
+    const resposta = document.createElement("b");
+    resposta.textContent = rotulo;
+    legenda.append(resposta, document.createTextNode(percentual(chances[i])));
+    const barra = document.createElement("meter");
+    barra.min = 0;
+    barra.max = 1;
+    barra.value = chances[i];
+    const ganha = i < 4 && (((i >> 1) ^ (i & 1)) === alvos);
+    li.classList.toggle("ganha", ganha);
+    barra.setAttribute("aria-label", rotulo + (ganha ? ", resposta vencedora" : ""));
+    li.append(legenda, barra);
+    return li;
+  }));
+}
+
+function mostrarAngulosInvalidos(distrib) {
+  distrib.replaceChildren();
+  escrever("regra-par", "Preencha os quatro ângulos para calcular a previsão.");
+}
+
+function preparar() {
+  const { modo, visibilidade, angulos } = opcoesDaTela();
+  const eQuantico = modo === "quantico";
+  porId("controle-ruido").hidden = !eQuantico;
+  for (const campo of entradasAngulo) {
+    campo.disabled = !eQuantico;
+    campo.parentElement.hidden = !eQuantico;
+  }
+  escrever("v-valor", percentual(visibilidade));
+  escrever("fonte-simbolo", modelos[modo].simbolo);
+  escrever("fonte-texto", modelos[modo].descricao);
+  mostrarDistribuicao(modo, visibilidade, angulos);
+  const angulosValidos = angulos.every(Number.isFinite);
+  previsaoAtual = eQuantico && angulosValidos
+    ? { visibilidade, taxa: prever(visibilidade, angulos).taxa, taxaIdeal: prever(1, angulos).taxa }
+    : undefined;
+  porId("curva").hidden = !previsaoAtual;
+  porId("perdas").hidden = eQuantico || ultimaAmostra?.modo !== "deteccao";
+  porId("classico").hidden = eQuantico || ultimaAmostra?.modo !== "local";
+  desenhar();
 }
 
 function mostrar(amostra) {
-  ultima = amostra;
   const teste = avaliar(amostra);
-  escrever("amostra", inteiro.format(amostra.n) + " RODADAS");
+  escrever("amostra", inteiro.format(amostra.n) + " rodadas");
   escrever("taxa", percentual(amostra.taxa));
   escrever("contagem", inteiro.format(amostra.vitorias) + " de " + inteiro.format(amostra.n));
   escrever("previsao", percentual(amostra.esperado));
+  escrever("modelo-amostra", modelos[amostra.modo].nome);
   escrever("p", rotuloP(teste.log10P));
   escrever("decisao", teste.significativo ? "Abaixo do nível de 5%" : "Limiar de 5% não atingido");
   const limiarTexto = teste.minimo > amostra.n
     ? "Este tamanho de amostra não permite cruzar o limiar de 5%."
     : "Limiar de 5% em " + inteiro.format(teste.minimo) + " vitórias.";
   escrever("resumo", "Pontuação estimada " + formato.format(amostra.pontuacao)
-    + " · " + limiarTexto + " Chance prevista de cruzar o limiar " + percentual(teste.poder) + ".");
-  porId("bloco-grafico").hidden = amostra.modo !== "quantico";
+    + " · " + limiarTexto + " Chance prevista de cruzá-lo " + percentual(teste.poder) + ".");
   porId("perdas").hidden = amostra.modo !== "deteccao";
   porId("classico").hidden = amostra.modo !== "local";
   if (amostra.modo === "deteccao") {
-    escrever("pos", amostra.taxaDetectadas === null ? "nenhuma detecção" : percentual(amostra.taxaDetectadas));
+    escrever("pos", amostra.taxaDetectadas === null ? "sem detecção" : percentual(amostra.taxaDetectadas));
     escrever("todas", percentual(amostra.taxa));
   }
   mostrarGrupos(amostra.grupos);
+  ultimaAmostra = amostra;
   escrever("pendente", "");
-  desenhar();
 }
 
 formulario.addEventListener("submit", evento => {
   evento.preventDefault();
+  preparar();
   mostrar(simular(opcoesDaTela()));
 });
 formulario.addEventListener("input", () => {
-  atualizarSelecao();
-  escrever("pendente", "Simule para aplicar a configuração.");
+  preparar();
+  escrever("pendente", ultimaAmostra ? "A coleta exibida é da execução anterior." : "");
 });
+
+for (const botao of botoesPergunta) {
+  botao.addEventListener("click", () => {
+    if (botao.dataset.x !== undefined) x = Number(botao.dataset.x);
+    if (botao.dataset.y !== undefined) y = Number(botao.dataset.y);
+    destacarPergunta();
+    const { modo, visibilidade, angulos } = opcoesDaTela();
+    mostrarDistribuicao(modo, visibilidade, angulos);
+  });
+}
 for (const botao of document.querySelectorAll("[data-cenario]")) {
   botao.addEventListener("click", () => {
     const cenario = botao.dataset.cenario;
@@ -521,13 +663,15 @@ for (const botao of document.querySelectorAll("[data-cenario]")) {
     porId("n").value = 400;
     porId("semente").value = 20261215;
     entradasAngulo.forEach((campo, indice) => { campo.value = ANGULOS[indice]; });
-    atualizarSelecao();
+    x = 0;
+    y = 0;
+    preparar();
     formulario.requestSubmit();
   });
 }
 
-new ResizeObserver(desenhar).observe(porId("bloco-grafico"));
-atualizarSelecao();
+new ResizeObserver(desenhar).observe(grafico);
+preparar();
 mostrar(simular(opcoesDaTela()));
 </script>
 </body>
