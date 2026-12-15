@@ -10,11 +10,9 @@
 <body>
   <main>
     <header>
-      <div>
-        <h1>Laboratório de Bell</h1>
-        <p>Um teste de Bell pelo jogo CHSH. Alice e Bob recebem perguntas separadas e vencem quando a paridade das respostas bate com o produto das perguntas.</p>
-      </div>
-      <a href="https://github.com/luisplacco/laboratorio-de-bell/blob/main/docs/metodo.md">Método e referências ↗</a>
+      <h1>Laboratório de Bell</h1>
+      <p>Um teste de Bell pelo jogo CHSH. Alice e Bob recebem perguntas separadas e vencem quando a paridade das respostas bate com o produto das perguntas.</p>
+      <a href="https://github.com/luisplacco/laboratorio-de-bell/blob/main/docs/metodo.md">Método e referências</a> · <a href="https://github.com/luisplacco/laboratorio-de-bell/blob/main/dados/poder.csv">Dados de poder estatístico</a>
     </header>
 
     <form id="formulario">
@@ -38,6 +36,7 @@
       </div>
 
       <section class="bancada" aria-label="Bancada de medição">
+        <p class="fonte"><strong>Estado da fonte</strong> <span id="fonte-simbolo">Φ⁺</span> <span id="fonte-texto">par emaranhado</span></p>
         <div class="aparato">
           <fieldset class="estacao alice">
             <legend>Alice <span>mede a</span></legend>
@@ -50,10 +49,6 @@
               <label>A₁, graus <input type="number" value="90" step="any" required name="angulo"></label>
             </div>
           </fieldset>
-          <div class="fonte">
-            <span id="fonte-simbolo">Φ⁺</span>
-            <small id="fonte-texto">par emaranhado</small>
-          </div>
           <fieldset class="estacao bob">
             <legend>Bob <span>mede b</span></legend>
             <div class="seletor" role="group" aria-label="Pergunta de Bob">
@@ -79,7 +74,7 @@
       <div class="coleta">
         <div><label>Rodadas <input id="n" type="number" value="400" min="1" max="20000" required></label>
           <label>Semente <input id="semente" type="number" value="20261215" min="0" max="4294967295" required></label>
-          <button type="submit" class="primario">Simular amostra</button>
+          <button type="submit">Simular amostra</button>
         </div>
         <p id="pendente" role="status"></p>
       </div>
@@ -105,6 +100,7 @@
 
       <section class="secao" id="curva" aria-labelledby="titulo-curva">
         <h2 id="titulo-curva">Vitórias previstas por visibilidade</h2>
+        <p class="unidade">Probabilidade de vitória (%)</p>
         <canvas id="grafico" role="img"></canvas>
         <p class="eixo">Visibilidade do estado (%)</p>
         <p class="chave"><span>Previsão quântica</span><span>Limite clássico</span></p>
