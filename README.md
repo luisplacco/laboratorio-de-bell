@@ -25,3 +25,7 @@ npm run build
 ```
 
 Abra `dist/bell.html` em um navegador ou use `ABRIR LABORATORIO.bat` no Windows. Para uma conferência independente do CSV em Python, execute `python experimentos/conferir.py`.
+
+## Referências de interface
+
+A bancada traz a fonte e os instrumentos de medida para o centro, como na mesa óptica do [Quantum Flytrap Virtual Lab](https://arxiv.org/abs/2203.13300). A previsão responde imediatamente aos controles, seguindo a interação direta do [Quirk, de Craig Gidney](https://github.com/Strilanc/Quirk). Os controles e o desenho da bancada são específicos para as perguntas e resultados do CHSH.
